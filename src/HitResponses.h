@@ -52,6 +52,12 @@ namespace FHIS::HitResponses {
     // A weapon hit landed. a_blocked: the target blocked it. a_immune: BladeAndBlunt::IsImmune as it landed.
     void OnHit(RE::Actor* a_attacker, RE::Actor* a_target, bool a_blocked, bool a_projectile, bool a_immune);
 
+    // Asked as the engine applies a melee hit, a frame before OnHit: whether a stagger of ours is the one this hit
+    // gives a_target (or the armed swing already gave it). The hit then keeps the weapon's own stagger out of it:
+    // that one came about 5 ms earlier, and the target played the vanilla stagger instead of ours (measured
+    // 2026-12-13: bandits on the player, 0 of 30 staggers of ours showed).
+    [[nodiscard]] bool ReplacesWeaponStagger(const RE::Actor* a_attacker, RE::Actor* a_target);
+
     // A magic effect of the mod landed. a_effect: its local FormID.
     void OnEffectApplied(RE::Actor* a_caster, RE::Actor* a_target, RE::FormID a_effect);
 

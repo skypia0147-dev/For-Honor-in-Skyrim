@@ -10,7 +10,7 @@ From 2.0 the mod runs as an SKSE plugin (`ForHonorInSkyrim.dll`) with no Papyrus
 
 - SKSE
 - Address Library for SKSE Plugins
-- [Animation Injector](https://www.nexusmods.com/skyrimspecialedition/mods/197945) **1.1.8 or later** (and its requirements)
+- [Animation Injector](https://www.nexusmods.com/skyrimspecialedition/mods/197945) **1.1.9 or later** (and its requirements)
 - **NBTP - MCO** 1.0.0 or later, either NBTP - AMCO or NBTP - ADXP
 - Open Animation Replacer
 - Optional: Precision (the mod carries attack collision settings for it)

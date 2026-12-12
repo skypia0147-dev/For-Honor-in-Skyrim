@@ -10,7 +10,7 @@
 
 - SKSE
 - Address Library for SKSE Plugins
-- [Animation Injector](https://www.nexusmods.com/skyrimspecialedition/mods/197945) **1.1.8 이상**(과 그 요구 사항)
+- [Animation Injector](https://www.nexusmods.com/skyrimspecialedition/mods/197945) **1.1.9 이상**(과 그 요구 사항)
 - **NBTP - MCO** 1.0.0 이상 — NBTP - AMCO와 NBTP - ADXP 중 하나
 - Open Animation Replacer
 - 선택: Precision (공격 판정 설정이 들어 있음)

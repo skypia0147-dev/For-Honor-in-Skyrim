@@ -156,6 +156,10 @@ namespace FHIS::Events {
 
         // ---- physical hit -----------------------------------------------------------------
         bool g_hitHook = false;
+        constexpr bool IsProjectile(RE::FormType a_type)
+        {
+            return a_type >= RE::FormType::ProjectileMissile && a_type <= RE::FormType::ProjectileBarrier;
+        }
         struct HitHook {
             static void thunk(RE::Actor* a_victim, RE::HitData& a_hit)
             {
@@ -165,6 +169,16 @@ namespace FHIS::Events {
                     a_hit.targetedLimbDamage = 0.0F;
                     a_hit.stagger = 0.0F;
                     a_hit.pushBack = 0.0F;
+                } else if (a_hit.stagger > 0.0F) {
+                    // A projectile never takes an armed swing (HitResponses::OnHit).
+                    const auto source = a_hit.sourceRef.get();
+                    const auto attacker = a_hit.aggressor.get();
+                    if (!(source && IsProjectile(source->GetFormType())) &&
+                        HitResponses::ReplacesWeaponStagger(attacker.get(), a_victim)) {
+                        logger::debug("[Hit] {:08X} -> {:08X}: weapon stagger {:.2f} left out for ours",
+                            attacker->GetFormID(), a_victim->GetFormID(), a_hit.stagger);
+                        a_hit.stagger = 0.0F;
+                    }
                 }
                 func(a_victim, a_hit);
             }

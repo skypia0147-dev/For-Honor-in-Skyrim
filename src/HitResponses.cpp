@@ -47,6 +47,7 @@ namespace FHIS::HitResponses {
             bool       used = false;      // a hit took it
             bool       reported = false;  // its running out without a hit is in the log
             RE::FormID parrySpell = 0;    // an add-on's parry spell (full FormID), else 0
+            RE::FormID target = 0;        // used: the one it staggered
         };
         std::vector<Armed> g_armed;  // main thread
 
@@ -147,10 +148,10 @@ namespace FHIS::HitResponses {
                     // Used: a hit event that follows does not stagger a second time.
                     for (auto& a : g_armed)
                         if (a.id == id) {
-                            a = { id, a_swing, kArmedSeconds, true, true, a_parrySpell };
+                            a = { id, a_swing, kArmedSeconds, true, true, a_parrySpell, target->GetFormID() };
                             return;
                         }
-                    g_armed.push_back({ id, a_swing, kArmedSeconds, true, true, a_parrySpell });
+                    g_armed.push_back({ id, a_swing, kArmedSeconds, true, true, a_parrySpell, target->GetFormID() });
                     return;
                 }
             }
@@ -173,6 +174,19 @@ namespace FHIS::HitResponses {
                 return;
             }
         g_armed.push_back({ id, a_swing, kArmedSeconds, false, false, a_parrySpell });
+    }
+
+    bool ReplacesWeaponStagger(const RE::Actor* a_attacker, RE::Actor* a_target)
+    {
+        if (!Forms::Available() || !a_attacker || !a_target || a_attacker == a_target) return false;
+        const auto id = a_attacker->GetFormID();
+        const auto armed = std::find_if(g_armed.begin(), g_armed.end(), [&](const Armed& a) { return a.id == id; });
+        if (armed == g_armed.end() || armed->left <= 0.0F) return false;
+        if (armed->used) return armed->target == a_target->GetFormID();
+        if (!Takes(a_target) || BladeAndBlunt::IsImmune(a_target)) return false;
+        return std::any_of(std::begin(kResponses), std::end(kResponses), [&](const Response& r) {
+            return r.swing == armed->swing && !(r.notWhenBlocking && a_target->IsBlocking());
+        });
     }
 
     void ArmHitCombo(RE::Actor* a_actor)
@@ -230,8 +244,10 @@ namespace FHIS::HitResponses {
                 a_target->GetFormID(), armed->swing);
             return;
         }
-        if (Apply(a_attacker, a_target, armed->swing, a_blocked ? "hit, blocked" : "hit", armed->parrySpell))
+        if (Apply(a_attacker, a_target, armed->swing, a_blocked ? "hit, blocked" : "hit", armed->parrySpell)) {
             armed->used = true;
+            armed->target = a_target->GetFormID();
+        }
     }
 
     void OnEffectApplied(RE::Actor* a_caster, RE::Actor* a_target, RE::FormID a_effect)
