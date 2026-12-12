@@ -1,5 +1,6 @@
 #include "Events.h"
 
+#include "BladeAndBlunt.h"
 #include "DodgeSystem.h"
 #include "FollowUpLock.h"
 #include "Forms.h"
@@ -22,6 +23,7 @@ namespace FHIS::Events {
             RE::BSFixedString payload;  // kMacro (a counted reference: no text is copied)
             RE::FormID        form = 0; // kEffect: the effect's local id
             bool              blocked = false, projectile = false;
+            bool              immune = false;  // kHit: BladeAndBlunt::IsImmune as the hit landed
         };
         std::mutex         g_mutex;
         std::vector<Heard> g_heard;
@@ -64,7 +66,7 @@ namespace FHIS::Events {
                 case What::kMacro: Macros::Run(actor.get(), h.payload); break;
                 case What::kHit:
                     if (h.blocked && !h.projectile) ParrySystem::OnBlockedHit(actor.get(), other.get());
-                    HitResponses::OnHit(other.get(), actor.get(), h.blocked, h.projectile);
+                    HitResponses::OnHit(other.get(), actor.get(), h.blocked, h.projectile, h.immune);
                     break;
                 case What::kEffect: HitResponses::OnEffectApplied(other.get(), actor.get(), h.form); break;
                 }
@@ -185,6 +187,7 @@ namespace FHIS::Events {
                 if (attacker) h.other = attacker->GetHandle();
                 h.projectile = a_event->projectile != 0;
                 h.blocked = a_event->flags.any(RE::TESHitEvent::Flag::kHitBlocked);
+                h.immune = BladeAndBlunt::IsImmune(target);
                 Push(std::move(h));
                 return RE::BSEventNotifyControl::kContinue;
             }

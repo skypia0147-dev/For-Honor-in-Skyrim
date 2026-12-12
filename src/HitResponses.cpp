@@ -1,5 +1,6 @@
 #include "HitResponses.h"
 
+#include "BladeAndBlunt.h"
 #include "FollowUpLock.h"
 #include "Forms.h"
 #include "ParrySystem.h"
@@ -109,6 +110,7 @@ namespace FHIS::HitResponses {
                 auto* caster = a_attacker->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant);
                 if (!spell || !caster) return false;
                 caster->CastSpellImmediate(spell, false, a_target, 1.0F, false, 0.0F, a_attacker);
+                BladeAndBlunt::StartImmunity(a_target);
                 logger::debug("[Hit] {:08X} -> {:08X}: swing {:03X}, spell {:03X} ({})", a_attacker->GetFormID(),
                     a_target->GetFormID(), r.swing, spellID, a_how);
                 return true;
@@ -131,7 +133,7 @@ namespace FHIS::HitResponses {
         if (a_positional) {
             auto target = ParrySystem::Parried(a_actor).get();
             if (!target) target = a_actor->GetActorRuntimeData().currentCombatTarget.get();
-            if (target && target.get() != a_actor && Takes(target.get())) {
+            if (target && target.get() != a_actor && Takes(target.get()) && !BladeAndBlunt::IsImmune(target.get())) {
                 const auto  d = target->GetPosition() - a_actor->GetPosition();
                 const float flat = std::sqrt(d.x * d.x + d.y * d.y);
                 const float angle = std::fabs(a_actor->GetHeadingAngle(target->GetPosition(), false));
@@ -201,7 +203,7 @@ namespace FHIS::HitResponses {
         logger::debug("[FollowUp] {:08X} open for {:.2f} s (written {})", id, it->left, it->written);
     }
 
-    void OnHit(RE::Actor* a_attacker, RE::Actor* a_target, bool a_blocked, bool a_projectile)
+    void OnHit(RE::Actor* a_attacker, RE::Actor* a_target, bool a_blocked, bool a_projectile, bool a_immune)
     {
         if (!Forms::Available() || !a_attacker || !a_target || a_projectile || a_attacker == a_target) return;
         const auto id = a_attacker->GetFormID();
@@ -223,6 +225,11 @@ namespace FHIS::HitResponses {
             return;
         }
         if (armed->used || !Takes(a_target)) return;
+        if (a_immune) {
+            logger::debug("[Hit] {:08X} -> {:08X}: swing {:03X}, no stagger: inside Blade and Blunt's cooldown", id,
+                a_target->GetFormID(), armed->swing);
+            return;
+        }
         if (Apply(a_attacker, a_target, armed->swing, a_blocked ? "hit, blocked" : "hit", armed->parrySpell))
             armed->used = true;
     }

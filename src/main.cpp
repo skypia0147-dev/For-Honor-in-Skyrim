@@ -1,4 +1,5 @@
 #include "AddonMacros.h"
+#include "BladeAndBlunt.h"
 #include "DodgeSystem.h"
 #include "Events.h"
 #include "FollowUpLock.h"
@@ -49,6 +50,7 @@ namespace {
             FHIS::Forms::Resolve();
             if (FHIS::Forms::Available()) {
                 FHIS::AddonMacros::Load();
+                FHIS::BladeAndBlunt::Resolve();
                 FHIS::Events::InstallAnimationHooks();
                 FHIS::Events::InstallUpdateHook();
                 FHIS::Events::InstallHitHook();

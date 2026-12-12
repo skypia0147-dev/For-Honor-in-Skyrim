@@ -41,6 +41,7 @@ add_library(${PROJECT_NAME} MODULE
     src/HitStop.cpp
     src/Macros.cpp
     src/AddonMacros.cpp
+    src/BladeAndBlunt.cpp
 )
 
 target_precompile_headers(${PROJECT_NAME} PRIVATE src/PCH.h)

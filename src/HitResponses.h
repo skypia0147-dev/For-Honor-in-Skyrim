@@ -12,7 +12,7 @@
 //
 // 2. A melee weapon hit (no projectile) lands on a living target that is not bleeding out and is
 //    not guarded by a parry, while the attacker is armed: the matching Stagger spell is cast on
-//    the target.
+//    the target. With Blade and Blunt loaded, not within five seconds of its last stagger (BladeAndBlunt.h).
 //       0x84F HitPushX3 -> 0x877     0x850 FootStamp -> 0x878     0x83E HitStabOut -> 0x874
 //       0x830 ShieldFlip -> 0x86E    0x81A KnockDown -> 0x827     0x836 HitDown -> 0x870
 //       0x83C HitStabIn -> 0x873 (only when the target is not blocking)
@@ -36,7 +36,7 @@ namespace FHIS::HitResponses {
     // 34-44 units with the bodies overlapping). So the stagger also lands at once, without a hit event, on
     // the one the strike is for - the actor just parried, else the combat target - when it stands in reach
     // (reach + its radius), within Settings' trigger angle of straight ahead (any direction when the bodies
-    // overlap), alive, not a ghost and not guarded by a parry. Failing that the swing waits for a hit.
+    // overlap), alive, not a ghost, not guarded by a parry and not inside Blade and Blunt's cooldown. Failing that the swing waits for a hit.
     // a_parrySpell (an add-on's parry macro, AddonMacros): the full FormID of the spell the parry swing casts
     // right after a parry instead of the main mod's 0x82F.
     void ArmSwing(RE::Actor* a_actor, RE::FormID a_swing, bool a_positional = false, RE::FormID a_parrySpell = 0);
@@ -49,8 +49,8 @@ namespace FHIS::HitResponses {
     // folders swap its next attack (Lawbringer). A hit a parry cancels does not count.
     void ArmHitCombo(RE::Actor* a_actor);
 
-    // A weapon hit landed. a_blocked: the target blocked it.
-    void OnHit(RE::Actor* a_attacker, RE::Actor* a_target, bool a_blocked, bool a_projectile);
+    // A weapon hit landed. a_blocked: the target blocked it. a_immune: BladeAndBlunt::IsImmune as it landed.
+    void OnHit(RE::Actor* a_attacker, RE::Actor* a_target, bool a_blocked, bool a_projectile, bool a_immune);
 
     // A magic effect of the mod landed. a_effect: its local FormID.
     void OnEffectApplied(RE::Actor* a_caster, RE::Actor* a_target, RE::FormID a_effect);
