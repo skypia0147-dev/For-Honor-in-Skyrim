@@ -38,6 +38,7 @@ add_library(${PROJECT_NAME} MODULE
     src/FollowUpLock.cpp
     src/DodgeSystem.cpp
     src/HitStop.cpp
+    src/StrikeSound.cpp
     src/Macros.cpp
     src/AddonMacros.cpp
     src/BladeAndBlunt.cpp

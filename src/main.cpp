@@ -9,6 +9,7 @@
 #include "Macros.h"
 #include "ParrySystem.h"
 #include "Settings.h"
+#include "StrikeSound.h"
 
 #include <spdlog/sinks/basic_file_sink.h>
 
@@ -40,6 +41,7 @@ namespace {
         FHIS::DodgeSystem::Reset();
         FHIS::HitResponses::Reset();
         FHIS::FollowUpLock::Reset();
+        FHIS::StrikeSound::Reset();
     }
 
     void MessageHandler(SKSE::MessagingInterface::Message* a_message)
@@ -54,6 +56,7 @@ namespace {
                 FHIS::Events::InstallAnimationHooks();
                 FHIS::Events::InstallUpdateHook();
                 FHIS::Events::InstallHitHook();
+                FHIS::StrikeSound::InstallHook();
                 FHIS::Events::RegisterSinks();
             }
             break;

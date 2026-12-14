@@ -59,8 +59,6 @@ namespace FHIS::Macros {
             { "FMelee_Dust", Kind::kCastAimed, 0x825 },
             { "FMelee_GDust", Kind::kTimedAbility, 0x868, 3.0F },
             { "FMelee_GDust2", Kind::kTimedAbility, 0x86A, 3.0F },
-            { "Shield_Hit", Kind::kCastAimed, 0x82C },
-            { "Fist_Hit", Kind::kCastAimed, 0x82D },
             { "FH_Dodge", Kind::kGhost, 0, 0.5F },
             { "SlowTimeF_on", Kind::kHitStopOn },
             { "SlowTimeF_off", Kind::kHitStopOff },

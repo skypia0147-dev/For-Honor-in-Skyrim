@@ -8,6 +8,7 @@
 #include "HitStop.h"
 #include "Macros.h"
 #include "ParrySystem.h"
+#include "StrikeSound.h"
 
 #include <mutex>
 
@@ -83,6 +84,8 @@ namespace FHIS::Events {
             RE::BSFixedString hitFrame{ "HitFrame" };
             RE::BSFixedString preHitFrame{ "preHitFrame" };
             RE::BSFixedString payloadEvent{ "PIE" };
+            RE::BSFixedString shieldHit{ "Shield_Hit" };
+            RE::BSFixedString fistHit{ "Fist_Hit" };
         };
         const Names& GetNames()
         {
@@ -117,9 +120,18 @@ namespace FHIS::Events {
                 return;
             auto* actor = const_cast<RE::TESObjectREFR*>(a_event->holder)->As<RE::Actor>();
             if (!actor) return;
+            // Not queued: the engine makes the hit while it handles the HitFrame, right after this.
+            if (what == What::kHitFrame)
+                StrikeSound::OnHitFrame(actor);
+            else if (what == What::kPreHitFrame)
+                StrikeSound::OnPreHitFrame(actor);
+            else if (what == What::kAttackStop)
+                StrikeSound::OnAttackStop(actor);
             Heard h{ what, actor->GetHandle() };
             if (what == What::kMacro) {
                 if (a_event->payload.empty()) return;
+                if (a_event->payload == n.shieldHit) return StrikeSound::Arm(actor, StrikeSound::Striker::kShield);
+                if (a_event->payload == n.fistHit) return StrikeSound::Arm(actor, StrikeSound::Striker::kBody);
                 h.payload = a_event->payload;
             }
             Push(std::move(h));
@@ -150,6 +162,7 @@ namespace FHIS::Events {
                 DodgeSystem::Update(delta);
                 Macros::Update(delta);
                 HitStop::Update();
+                StrikeSound::Update(delta);
             }
             static inline REL::Relocation<decltype(thunk)> func;
         };

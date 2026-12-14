@@ -19,9 +19,10 @@
 //   hit combo $OnHit_T      the actor's next unblocked hit within 0.5 s sets bFH_HitCombo for 0.3 s
 //                           (HitResponses; Lawbringer's Chain folder)
 //   effects   $FHFX $FHFX_Body $FHFX_Foot_R $FHFX_Foot_L $FHFX_LHand   a spell cast on oneself
-//             $FMelee_Dust $Shield_Hit $Fist_Hit                        an aimed spell (dust, impact sound)
+//             $FMelee_Dust                                              an aimed spell (dust)
 //             $FHFX_Shield (0.8 s) $FMelee_GDust $FMelee_GDust2 (3 s)   an ability for that long
 //   dodge     $FH_Dodge     0.5 s as a ghost
+//   "PIE.Shield_Hit" and "PIE.Fist_Hit", without the $, are not macros: they mark whose strike it is (StrikeSound).
 //   hit stop  $SlowTimeF_on / $SlowTimeF_off   the player's hit stop (HitStop, Settings)
 //
 // An add-on's own macros come from its INI (AddonMacros); a built-in one of the same name wins.
