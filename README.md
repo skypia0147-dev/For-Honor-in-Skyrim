@@ -4,24 +4,27 @@
 
 포아너 영웅들의 전투 동작을 스카이림의 모든 근접 무기에 넣는 MCO 무브셋입니다. 플레이어와 NPC가 같은 무브셋과 패리를 씁니다.
 
-2.0부터는 Papyrus 스크립트 없이 SKSE 플러그인(`ForHonorInSkyrim.dll`)으로 동작합니다. 비헤이비어 도구(Nemesis·Pandora)와 Payload Interpreter가 더는 필요 없습니다.
+2.0부터는 Papyrus 스크립트 없이 SKSE 플러그인(`ForHonorInSkyrim.dll`)으로 동작합니다. Payload Interpreter가 더는 필요 없고, NBTP - MCO와 함께 쓰면 비헤이비어 도구(Nemesis·Pandora)와 SCAR도 필요 없습니다.
 
 ## 요구 사항
 
 - SKSE
 - Address Library for SKSE Plugins
 - [Animation Injector](https://www.nexusmods.com/skyrimspecialedition/mods/197945) **1.1.9 이상**(과 그 요구 사항)
-- **NBTP - MCO** 1.0.0 이상 — NBTP - AMCO와 NBTP - ADXP 중 하나
 - Open Animation Replacer
+- MCO 공격을 재생하는 모드, 다음 중 하나
+  - **NBTP - MCO** 1.0.0 이상(권장): NBTP - AMCO와 NBTP - ADXP 중 하나. 비헤이비어 도구가 필요 없고, SCAR 없이도 NPC가 콤보를 이어 갑니다
+  - Attack - MCO: MCO 비헤이비어 패치(Nemesis·Pandora)와 Animation Motion Revolution이 필요합니다. NPC 콤보에는 SCAR와 SCAR용으로 패치된 무브셋도 필요합니다
 - 선택: Precision (공격 판정 설정이 들어 있음)
 
-이제 필요 없는 것: Payload Interpreter, Behavior Data Injector, Dynamic Animation Casting, dTry's Key Utils, SkyUI(MCM 없음), MCO·BFCO 비헤이비어 패치.
+이제 필요 없는 것: Payload Interpreter, Behavior Data Injector, Dynamic Animation Casting, dTry's Key Utils, SkyUI(MCM 없음).
 
 ## 설치
 
 1. 1.x를 쓰고 있었다면 먼저 지웁니다.
 2. 이 모드와 요구 사항을 설치합니다.
-3. Nemesis·Pandora에서 MCO 항목을 끄고 다시 생성합니다. 비헤이비어 도구를 더 쓰지 않는다면 그 출력물을 지웁니다.
+3. NBTP - MCO를 쓴다면 Nemesis·Pandora에서 MCO 항목을 끄고 다시 생성합니다. 비헤이비어 도구를 더 쓰지 않는다면 그 출력물을 지웁니다.
+4. Attack - MCO를 쓴다면 Nemesis·Pandora에서 MCO 항목을 켜고 생성합니다.
 
 1.x 세이브에서 이어 해도 됩니다. 1.x가 플레이어에게 남긴 주문·특전은 불러올 때 지웁니다.
 

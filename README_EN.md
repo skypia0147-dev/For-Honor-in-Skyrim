@@ -4,24 +4,27 @@
 
 An MCO moveset that brings the combat moves of the For Honor heroes to every melee weapon in Skyrim. The player and NPCs use the same movesets and the same parry.
 
-From 2.0 the mod runs as an SKSE plugin (`ForHonorInSkyrim.dll`) with no Papyrus scripts. Behavior tools (Nemesis, Pandora) and Payload Interpreter are no longer needed.
+From 2.0 the mod runs as an SKSE plugin (`ForHonorInSkyrim.dll`) with no Papyrus scripts. Payload Interpreter is no longer needed. With NBTP - MCO, behavior tools (Nemesis, Pandora) and SCAR are not needed either.
 
 ## Requirements
 
 - SKSE
 - Address Library for SKSE Plugins
 - [Animation Injector](https://www.nexusmods.com/skyrimspecialedition/mods/197945) **1.1.9 or later** (and its requirements)
-- **NBTP - MCO** 1.0.0 or later, either NBTP - AMCO or NBTP - ADXP
 - Open Animation Replacer
+- A mod that plays MCO attacks, one of these
+  - **NBTP - MCO** 1.0.0 or later (recommended): either NBTP - AMCO or NBTP - ADXP. No behavior tool is needed, and NPCs chain combos without SCAR
+  - Attack - MCO: needs its behavior patch (Nemesis or Pandora) and Animation Motion Revolution. NPC combos also need SCAR and movesets patched for it
 - Optional: Precision (the mod carries attack collision settings for it)
 
-No longer needed: Payload Interpreter, Behavior Data Injector, Dynamic Animation Casting, dTry's Key Utils, SkyUI (no MCM), MCO and BFCO behavior patches.
+No longer needed: Payload Interpreter, Behavior Data Injector, Dynamic Animation Casting, dTry's Key Utils, SkyUI (no MCM).
 
 ## Installation
 
 1. If you used 1.x, remove it first.
 2. Install this mod and its requirements.
-3. Turn off MCO in Nemesis or Pandora and run it again. If you no longer use a behavior tool, remove its output.
+3. With NBTP - MCO, turn off MCO in Nemesis or Pandora and run it again. If you no longer use a behavior tool, remove its output.
+4. With Attack - MCO, turn on MCO in Nemesis or Pandora and run it.
 
 Saves from 1.x can be continued. The spells and perks that 1.x left on the player are removed on load.
 
