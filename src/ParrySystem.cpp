@@ -136,12 +136,6 @@ namespace FHIS::ParrySystem {
         }
     }
 
-    Window Current(const RE::Actor* a_actor)
-    {
-        const auto* s = a_actor ? Find(a_actor->GetFormID()) : nullptr;
-        return s ? s->window : Window::kClosed;
-    }
-
     bool IsGuarded(const RE::Actor* a_actor)
     {
         const auto* s = a_actor ? Find(a_actor->GetFormID()) : nullptr;

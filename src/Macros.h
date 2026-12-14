@@ -12,8 +12,9 @@
 //             $HitStabOut $KnockDown $FootStamp $BodyStamp $Shield Flip $Parry_Stagger
 //                 the actor's next hit within 0.5 s staggers its target that way (HitResponses).
 //                 This was a spell cast on oneself and a 0.2 s effect; now it is remembered.
-//             $<swing>_Trigger, $ShieldPush, $ShieldPushX2: the same. In 1.8 these cast their
-//                 stagger at once, without a hit; now they too need the strike to land.
+//             $<swing>_Trigger, $ShieldPush, $ShieldPushX2: the same, and at once on the one the strike is
+//                 for when it stands in reach (HitResponses::ArmSwing: no hit is registered at point-blank
+//                 range). In 1.8 these cast their stagger at whatever stood near.
 //   layer     $Layer_2      bFH_Layer2 = true for 0.36 s: the next attack branches (OAR Layer folders)
 //   hit combo $OnHit_T      the actor's next unblocked hit within 0.5 s sets bFH_HitCombo for 0.3 s
 //                           (HitResponses; Lawbringer's Chain folder)

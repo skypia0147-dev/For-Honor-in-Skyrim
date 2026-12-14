@@ -10,7 +10,6 @@
 namespace FHIS::Macros {
     namespace {
         enum class Kind : std::uint8_t {
-            kNone,
             kSwing,         // form: the swing's id (HitResponses)
             kLayer,         // seconds
             kCastSelf,      // form: spell
@@ -29,9 +28,10 @@ namespace FHIS::Macros {
         };
         // The mod's Payload Interpreter config of 1.8, as a table.
         // The "_Trigger" names and $ShieldPush cast their stagger at once in 1.8, without a hit, at whatever
-        // stood in touch range. They arm a swing like the others now: the stagger comes only when the strike
-        // lands (user decision 2026-11-27 - with NPCs playing the clips, a cast without a hit staggered whoever
-        // stood near, blocked or missed). Their clips have a HitFrame at that time (tools/trigger_hitframes.py).
+        // stood in touch range. With NPCs playing the clips that staggered whoever stood near, blocked or missed
+        // (user decision 2026-11-27): they arm a swing like the others now, and it also lands at once on the one
+        // the strike is for when it stands in reach (HitResponses::ArmSwing). Their clips have a HitFrame at that
+        // time (tools/trigger_hitframes.py).
         constexpr Macro kMacros[] = {
             { "HitDown", Kind::kSwing, 0x836 },      { "HitDown_Trigger", Kind::kSwing, 0x836 },
             { "HitUP", Kind::kSwing, 0x834 },        { "HitUP_Trigger", Kind::kSwing, 0x834 },
@@ -230,8 +230,6 @@ namespace FHIS::Macros {
             break;
         case Kind::kHitCombo:
             HitResponses::ArmHitCombo(a_actor);
-            break;
-        case Kind::kNone:
             break;
         }
     }

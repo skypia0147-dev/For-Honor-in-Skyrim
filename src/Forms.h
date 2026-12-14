@@ -13,12 +13,7 @@ namespace FHIS::Forms {
         kSpell_StaggerParry      = 0x82F,  // the riposte's stagger; cast only by a parrier (HitResponses)
         kSpell_StaggerHitPush    = 0x875,  // the plain stagger
         kSound_ParryBlock        = 0x880,  // the parry's sound (SNDR; ParryBlockExplosion 0x881 used to carry it)
-        // Script-era records, taken off the player on load (HitResponses::Reset).
-        kSpell_LegacyAbility     = 0x87D,
-        kPerk_StaggerResistance  = 0x819,
-        kPerk_AttackDetection    = 0x847,
-        kPerk_StaggerHit         = 0x84A,
-        kPerk_OnHit              = 0x87B,
+        kPerk_StaggerResistance  = 0x819,  // the parrying player's, where the hit hook is not installed (ParrySystem)
     };
 
     // Per-actor graph variables, registered by ForHonor.xml (Animation Injector <VariableRegistry>)

@@ -17,10 +17,8 @@ namespace FHIS::HitStop {
     void Start();
     void Stop();
 
-    void Update(float a_delta);  // from the player's update
+    void Update();  // from the player's update
 
-    // kPostLoadGame / kNewGame, and the player's death: the multiplier is given back at once.
+    // kPreLoadGame / kPostLoadGame / kNewGame: the multiplier is given back at once.
     void Reset();
-
-    [[nodiscard]] bool Active();
 }

@@ -10,13 +10,13 @@ namespace FHIS::DodgeSystem {
 
         float           g_active = 0.0F;  // the player's dodge, seconds left
         RE::ActorHandle g_watched;        // the player's combat target at the dodge
-    }
 
-    bool IsWatching(const RE::Actor* a_actor)
-    {
-        if (g_active <= 0.0F || !a_actor) return false;
-        const auto watched = g_watched.get();
-        return watched && watched.get() == a_actor;
+        bool IsWatching(const RE::Actor* a_actor)
+        {
+            if (g_active <= 0.0F || !a_actor) return false;
+            const auto watched = g_watched.get();
+            return watched && watched.get() == a_actor;
+        }
     }
 
     void OnDodge(RE::Actor* a_actor)

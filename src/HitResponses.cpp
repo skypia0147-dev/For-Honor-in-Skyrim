@@ -86,9 +86,7 @@ namespace FHIS::HitResponses {
             static const RE::BSFixedString name(Forms::kVar_ParryHit);
             return name;
         }
-    }
 
-    namespace {
         // The stagger of `swing`, cast by a_attacker on a_target. False when the swing has none for this target.
         bool Apply(RE::Actor* a_attacker, RE::Actor* a_target, RE::FormID a_swing, const char* a_how,
             RE::FormID a_parrySpell = 0)
@@ -316,8 +314,8 @@ namespace FHIS::HitResponses {
         g_hitCombos.clear();
         auto* player = RE::PlayerCharacter::GetSingleton();
         if (!player || !Forms::Available()) return;
-        // The timed abilities a save made in the middle of a parry may hold. (The script-era
-        // ability and perks are not in the ESP any more: the engine drops them on load.)
+        // What a save made in the middle of a parry may hold. (The script-era ability and its other perks are not
+        // in the ESP any more: the engine drops them on load.)
         for (const auto id : { Forms::kSpell_DamageImmunity, Forms::kSpell_ParryAttackDamage })
             if (auto* spell = Forms::Get<RE::SpellItem>(id); spell && player->HasSpell(spell)) {
                 player->RemoveSpell(spell);

@@ -68,7 +68,7 @@ namespace FHIS::HitResponses {
     // Once a frame, from the player's update: armed swings, hit-combo and follow-up windows running out.
     void Update(float a_delta);
 
-    // kPostLoadGame / kNewGame: everything forgotten (new graphs start false). The script-era
-    // ability and perks are taken off the player where the save still holds them.
+    // kPostLoadGame / kNewGame: everything forgotten (new graphs start false). The parry's abilities and perk are
+    // taken off the player where the save still holds them.
     void Reset();
 }

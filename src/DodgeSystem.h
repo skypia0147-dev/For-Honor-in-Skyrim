@@ -17,8 +17,6 @@ namespace FHIS::DodgeSystem {
     // and the dodge is still active.
     void OnHitFrame(RE::Actor* a_source);
 
-    [[nodiscard]] bool IsWatching(const RE::Actor* a_actor);
-
     void Update(float a_delta);
     void Reset();
 }

@@ -26,8 +26,6 @@ namespace FHIS::HitStop {
         float Elapsed() { return std::chrono::duration<float>(Clock::now() - g_began).count(); }
     }
 
-    bool Active() { return g_active; }
-
     void Start()
     {
         const auto& s = Settings::Get();
@@ -53,7 +51,7 @@ namespace FHIS::HitStop {
         logger::debug("[HitStop] ended after {:.3f} s of real time{}", Elapsed(), ours ? "" : " (the multiplier was taken over)");
     }
 
-    void Update(float)
+    void Update()
     {
         if (!g_active) return;
         if (Taken()) {  // not ours any more

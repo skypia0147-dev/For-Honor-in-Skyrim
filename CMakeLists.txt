@@ -5,7 +5,6 @@ project(ForHonorInSkyrim VERSION 2.0.0)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # CommonLibSSE-NG pulls Catch2 in when testing is on; force it off before the
 # library is added or the build fails on the test target's options.

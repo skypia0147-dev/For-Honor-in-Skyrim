@@ -49,8 +49,6 @@ namespace FHIS::ParrySystem {
     // kPostLoadGame / kNewGame: every tracked actor restored and forgotten.
     void Reset();
 
-    [[nodiscard]] Window Current(const RE::Actor* a_actor);
-
     // True from the window opening until it closes, or until the timeline's protection ends
     // (t+1.4) when a hit was parried. While true the hit hook (Events) cancels the damage and the
     // stagger of every physical hit the actor takes, for the player and NPCs alike: this is what

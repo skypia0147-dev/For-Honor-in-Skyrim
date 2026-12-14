@@ -149,7 +149,7 @@ namespace FHIS::Events {
                 FollowUpLock::Update(delta);
                 DodgeSystem::Update(delta);
                 Macros::Update(delta);
-                HitStop::Update(delta);
+                HitStop::Update();
             }
             static inline REL::Relocation<decltype(thunk)> func;
         };
