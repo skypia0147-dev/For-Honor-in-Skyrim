@@ -12,9 +12,10 @@ From 2.0 the mod runs as an SKSE plugin (`ForHonorInSkyrim.dll`) with no Papyrus
 - Address Library for SKSE Plugins
 - [Animation Injector](https://www.nexusmods.com/skyrimspecialedition/mods/197945) **1.1.9 or later** (and its requirements)
 - Open Animation Replacer
+- [Animation Motion Revolution](https://www.nexusmods.com/skyrimspecialedition/mods/50258)
 - A mod that plays MCO attacks, one of these
   - **NBTP - MCO** 1.0.0 or later (recommended): either NBTP - AMCO or NBTP - ADXP. No behavior tool is needed, and NPCs chain combos without SCAR
-  - Attack - MCO: needs its behavior patch (Nemesis or Pandora) and Animation Motion Revolution. NPC combos also need SCAR and movesets patched for it
+  - Attack - MCO: needs its behavior patch (Nemesis or Pandora) and MCO Universal Support. NPCs do not chain combos, because these movesets have no SCAR data
 - Optional: Precision (the mod carries attack collision settings for it)
 
 No longer needed: Payload Interpreter, Behavior Data Injector, Dynamic Animation Casting, dTry's Key Utils, SkyUI (no MCM).

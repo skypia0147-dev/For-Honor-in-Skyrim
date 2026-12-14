@@ -12,9 +12,10 @@
 - Address Library for SKSE Plugins
 - [Animation Injector](https://www.nexusmods.com/skyrimspecialedition/mods/197945) **1.1.9 이상**(과 그 요구 사항)
 - Open Animation Replacer
+- [Animation Motion Revolution](https://www.nexusmods.com/skyrimspecialedition/mods/50258)
 - MCO 공격을 재생하는 모드, 다음 중 하나
   - **NBTP - MCO** 1.0.0 이상(권장): NBTP - AMCO와 NBTP - ADXP 중 하나. 비헤이비어 도구가 필요 없고, SCAR 없이도 NPC가 콤보를 이어 갑니다
-  - Attack - MCO: MCO 비헤이비어 패치(Nemesis·Pandora)와 Animation Motion Revolution이 필요합니다. NPC 콤보에는 SCAR와 SCAR용으로 패치된 무브셋도 필요합니다
+  - Attack - MCO: MCO 비헤이비어 패치(Nemesis·Pandora)와 MCO Universal Support가 필요합니다. 이 무브셋에는 SCAR용 데이터가 없어 NPC가 콤보를 이어 가지 않습니다
 - 선택: Precision (공격 판정 설정이 들어 있음)
 
 이제 필요 없는 것: Payload Interpreter, Behavior Data Injector, Dynamic Animation Casting, dTry's Key Utils, SkyUI(MCM 없음).
