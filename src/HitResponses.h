@@ -25,21 +25,15 @@
 //    carry effect 0x806, which only takes on a humanoid. When it lands, its caster's
 //    bFH_FollowUp is true for 0.8 s (1.0 s when the FootStamp mark 0x862 lands): OAR's FollowUp
 //    folders swap the caster's power attack for the finisher. This holds however the spell was
-//    cast - on a hit, or at once by a $..._Trigger macro. A parry of a humanoid's hit opens the
+//    cast. A parry of a humanoid's hit opens the
 //    same window on the parrier (ParrySystem).
 //    Only the caster is marked: not everyone within an explosion's radius, and not the player
 //    for a stagger an NPC dealt.
 namespace FHIS::HitResponses {
     // A swing macro ran on a_actor (Macros). a_swing: the swing's id (the 1.8 effect's FormID).
-    // a_positional (the "_Trigger" macros and $ShieldPush): the game often registers no hit at point-blank
-    // range, where these strikes are made (measured 2026-11-27: 5 of 7 counters without a hit event, at
-    // 34-44 units with the bodies overlapping). So the stagger also lands at once, without a hit event, on
-    // the one the strike is for - the actor just parried, else the combat target - when it stands in reach
-    // (reach + its radius), within Settings' trigger angle of straight ahead (any direction when the bodies
-    // overlap), alive, not a ghost, not guarded by a parry and not inside Blade and Blunt's cooldown. Failing that the swing waits for a hit.
     // a_parrySpell (an add-on's parry macro, AddonMacros): the full FormID of the spell the parry swing casts
     // right after a parry instead of the main mod's 0x82F.
-    void ArmSwing(RE::Actor* a_actor, RE::FormID a_swing, bool a_positional = false, RE::FormID a_parrySpell = 0);
+    void ArmSwing(RE::Actor* a_actor, RE::FormID a_swing, RE::FormID a_parrySpell = 0);
 
     // The parry swing's id ($Parry_Stagger).
     inline constexpr RE::FormID kSwingParry = 0x808;

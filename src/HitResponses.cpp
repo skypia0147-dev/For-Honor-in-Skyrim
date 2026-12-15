@@ -125,35 +125,10 @@ namespace FHIS::HitResponses {
         }
     }
 
-    void ArmSwing(RE::Actor* a_actor, RE::FormID a_swing, bool a_positional, RE::FormID a_parrySpell)
+    void ArmSwing(RE::Actor* a_actor, RE::FormID a_swing, RE::FormID a_parrySpell)
     {
         if (!a_actor) return;
         const auto id = a_actor->GetFormID();
-        if (a_positional) {
-            auto target = ParrySystem::Parried(a_actor).get();
-            if (!target) target = a_actor->GetActorRuntimeData().currentCombatTarget.get();
-            if (target && target.get() != a_actor && Takes(target.get()) && !BladeAndBlunt::IsImmune(target.get())) {
-                const auto  d = target->GetPosition() - a_actor->GetPosition();
-                const float flat = std::sqrt(d.x * d.x + d.y * d.y);
-                const float angle = std::fabs(a_actor->GetHeadingAngle(target->GetPosition(), false));
-                const float radii = a_actor->GetBoundRadius() + target->GetBoundRadius();
-                const bool  inReach = flat <= a_actor->GetReach() + target->GetBoundRadius() && std::fabs(d.z) <= 100.0F;
-                const bool  facing = angle <= Settings::Get().triggerAngle || flat <= radii + 15.0F;
-                logger::debug("[Arm] {:08X} swing {:03X} (positional): {:08X} at {:.0f}, {:.0f} deg off, reach {:.0f} -> {}",
-                    id, a_swing, target->GetFormID(), flat, angle, a_actor->GetReach(),
-                    inReach && facing ? "lands" : "waits for a hit");
-                if (inReach && facing && Apply(a_actor, target.get(), a_swing, "in reach", a_parrySpell)) {
-                    // Used: a hit event that follows does not stagger a second time.
-                    for (auto& a : g_armed)
-                        if (a.id == id) {
-                            a = { id, a_swing, kArmedSeconds, true, true, a_parrySpell, target->GetFormID() };
-                            return;
-                        }
-                    g_armed.push_back({ id, a_swing, kArmedSeconds, true, true, a_parrySpell, target->GetFormID() });
-                    return;
-                }
-            }
-        }
         // Where the one it would hit stands (diagnostics: a swing that runs out without a hit).
         if (const auto target = a_actor->GetActorRuntimeData().currentCombatTarget.get()) {
             const auto  d = target->GetPosition() - a_actor->GetPosition();

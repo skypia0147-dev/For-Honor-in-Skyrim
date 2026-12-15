@@ -73,7 +73,6 @@
 | `[HitStop] bEnabled` | true | 히트스톱 켜기 |
 | `[HitStop] fFactor` | 0.05 | 멈추는 동안의 게임 속도(작을수록 강함) |
 | `[HitStop] fSeconds` | 0.12 | 멈추는 길이(실제 시간, 초) |
-| `[Stagger] fTriggerAngle` | 90 | 바짝 붙어 타격이 잡히지 않을 때 정면 좌우 몇 도까지 경직을 걸지 |
 | `[Debug] bDebugLog` | false | 판단 과정을 `ForHonorInSkyrim.log`에 기록 |
 
 ## 호환성

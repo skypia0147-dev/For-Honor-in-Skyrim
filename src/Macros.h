@@ -12,9 +12,8 @@
 //             $HitStabOut $KnockDown $FootStamp $BodyStamp $Shield Flip $Parry_Stagger
 //                 the actor's next hit within 0.5 s staggers its target that way (HitResponses).
 //                 This was a spell cast on oneself and a 0.2 s effect; now it is remembered.
-//             $<swing>_Trigger, $ShieldPush, $ShieldPushX2: the same, and at once on the one the strike is
-//                 for when it stands in reach (HitResponses::ArmSwing: no hit is registered at point-blank
-//                 range). In 1.8 these cast their stagger at whatever stood near.
+//             $<swing>_Trigger, $ShieldPush, $ShieldPushX2: the same. In 1.8 these cast their stagger at
+//                 whatever stood near, without a hit (the clips' Precision missed at point-blank range).
 //   layer     $Layer_2      bFH_Layer2 = true for 0.36 s: the next attack branches (OAR Layer folders)
 //   hit combo $OnHit_T      the actor's next unblocked hit within 0.5 s sets bFH_HitCombo for 0.3 s
 //                           (HitResponses; Lawbringer's Chain folder)
@@ -22,7 +21,7 @@
 //             $FMelee_Dust                                              an aimed spell (dust)
 //             $FHFX_Shield (0.8 s) $FMelee_GDust $FMelee_GDust2 (3 s)   an ability for that long
 //   dodge     $FH_Dodge     0.5 s as a ghost
-//   "PIE.Shield_Hit" and "PIE.Fist_Hit", without the $, are not macros: they mark whose strike it is (StrikeSound).
+//   (The 1.8 macros $Shield_Hit and $Fist_Hit are now the plain events Shield_Hit and Fist_Hit: StrikeSound.)
 //   hit stop  $SlowTimeF_on / $SlowTimeF_off   the player's hit stop (HitStop, Settings)
 //
 // An add-on's own macros come from its INI (AddonMacros); a built-in one of the same name wins.

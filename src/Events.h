@@ -10,7 +10,7 @@ namespace FHIS::Events {
     //   FH_Dodge                                       -> DodgeSystem (any actor)
     //   HitFrame                                       -> DodgeSystem (the one actor it watches)
     //   PIE (with its payload)                         -> Macros (any actor)
-    //   PIE.Shield_Hit, PIE.Fist_Hit, preHitFrame, HitFrame, attackStop -> StrikeSound (any actor, at once, not queued)
+    //   Shield_Hit, Fist_Hit, preHitFrame, HitFrame, attackStop -> StrikeSound (any actor, at once, not queued)
     void InstallAnimationHooks();
 
     // PlayerCharacter::Update (VTABLE_PlayerCharacter[0], slot 0xAD): drives every timer of every

@@ -18,7 +18,6 @@ namespace FHIS::ParrySystem {
             // The timeline after a parried hit; `clock` < 0: none.
             float clock = -1.0F;
             bool  counter = false;       // the parry was a ParryStart2
-            RE::ActorHandle aggressor;   // whose hit was parried
             bool  ripostePending = false;
             bool  damageSpell = false;   // ability 0x805 is on the actor (ours)
             bool  protectionEnded = false;
@@ -142,12 +141,6 @@ namespace FHIS::ParrySystem {
         return s && s->guarded;
     }
 
-    RE::ActorHandle Parried(const RE::Actor* a_actor)
-    {
-        const auto* s = a_actor ? Find(a_actor->GetFormID()) : nullptr;
-        return s && s->clock >= 0.0F ? s->aggressor : RE::ActorHandle{};
-    }
-
     void OnWindowOpen(RE::Actor* a_actor, Window a_kind)
     {
         if (!a_actor || !Forms::Available() || a_actor->IsDead()) return;
@@ -184,7 +177,6 @@ namespace FHIS::ParrySystem {
         auto* s = a_actor ? Find(a_actor->GetFormID()) : nullptr;
         if (!s || s->window == Window::kClosed) return;
         s->counter = s->window == Window::kCounter;
-        s->aggressor = a_aggressor ? a_aggressor->GetHandle() : RE::ActorHandle{};
         s->clock = 0.0F;
         s->protectionEnded = false;
         s->ripostePending = !s->counter;

@@ -28,10 +28,9 @@ namespace FHIS::Macros {
         };
         // The mod's Payload Interpreter config of 1.8, as a table.
         // The "_Trigger" names and $ShieldPush cast their stagger at once in 1.8, without a hit, at whatever
-        // stood in touch range. With NPCs playing the clips that staggered whoever stood near, blocked or missed
-        // (user decision 2026-11-27): they arm a swing like the others now, and it also lands at once on the one
-        // the strike is for when it stands in reach (HitResponses::ArmSwing). Their clips have a HitFrame at that
-        // time (tools/trigger_hitframes.py).
+        // stood in touch range. They arm a swing like the others: the stagger needs a hit (user decision
+        // 2026-12-15). At point-blank range the hit is registered now (measured: 72 strikes, every one that a
+        // target in reach would have taken had its hit), the names stay for the clips that use them.
         constexpr Macro kMacros[] = {
             { "HitDown", Kind::kSwing, 0x836 },      { "HitDown_Trigger", Kind::kSwing, 0x836 },
             { "HitUP", Kind::kSwing, 0x834 },        { "HitUP_Trigger", Kind::kSwing, 0x834 },
@@ -120,7 +119,7 @@ namespace FHIS::Macros {
                 Spend(a_actor, RE::ActorValue::kMagicka, a_macro.magicka);
                 break;
             case AddonMacros::Kind::kParry:
-                HitResponses::ArmSwing(a_actor, HitResponses::kSwingParry, false, a_macro.spells.front());
+                HitResponses::ArmSwing(a_actor, HitResponses::kSwingParry, a_macro.spells.front());
                 break;
             }
         }
@@ -197,8 +196,7 @@ namespace FHIS::Macros {
         logger::debug("[Macro] {:08X} ${}", a_actor->GetFormID(), m->name);
         switch (m->kind) {
         case Kind::kSwing:
-            // The 1.8 "_Trigger" names and $ShieldPush cast at once, without a hit: see HitResponses::ArmSwing.
-            HitResponses::ArmSwing(a_actor, m->form, m->name.ends_with("_Trigger") || m->name.starts_with("ShieldPush"));
+            HitResponses::ArmSwing(a_actor, m->form);
             break;
         case Kind::kLayer:
             Start(a_actor, Timed::kLayer, 0, m->seconds, [&] { return a_actor->SetGraphVariableBool(LayerVar(), true); });

@@ -6,8 +6,9 @@
 // of the weapon's sound on a hit.
 //
 // The clip now says whose strike it is, with an annotation a little before the strike (0.03-0.17 s):
-//   PIE.Shield_Hit  the shield the actor holds (ARMO BIDS, the set a vanilla shield bash uses)
-//   PIE.Fist_Hit    the attacker's bare hands (RACE NAM5, the set an unarmed attack uses)
+//   Shield_Hit  the shield the actor holds (ARMO BIDS, the set a vanilla shield bash uses)
+//   Fist_Hit    the attacker's bare hands (RACE NAM5, the set an unarmed attack uses)
+// Plain events, registered in ForHonor.xml (Animation Injector).
 // When the strike lands, the engine's own impact sound is that one. A miss has no impact sound. Damage, stagger,
 // block and the hit's target are not touched.
 //
@@ -23,7 +24,7 @@ namespace FHIS::StrikeSound {
     };
 
     // Heard in the animation event hook, before the engine acts on the same event (any thread).
-    void Arm(RE::Actor* a_actor, Striker a_striker);  // PIE.Shield_Hit, PIE.Fist_Hit
+    void Arm(RE::Actor* a_actor, Striker a_striker);  // Shield_Hit, Fist_Hit
     void OnPreHitFrame(RE::Actor* a_actor);
     void OnHitFrame(RE::Actor* a_actor);
     void OnAttackStop(RE::Actor* a_actor);

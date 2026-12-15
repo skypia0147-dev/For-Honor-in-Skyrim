@@ -99,6 +99,12 @@ namespace FHIS::Events {
             const auto& n = GetNames();
             const auto& tag = a_event->tag;
             // BSFixedString compares by pointer: no string work here.
+            if (tag == n.shieldHit || tag == n.fistHit) {
+                auto* striker = const_cast<RE::TESObjectREFR*>(a_event->holder)->As<RE::Actor>();
+                if (striker)
+                    StrikeSound::Arm(striker, tag == n.shieldHit ? StrikeSound::Striker::kShield : StrikeSound::Striker::kBody);
+                return;
+            }
             What what;
             if (tag == n.payloadEvent)
                 what = What::kMacro;
@@ -130,8 +136,6 @@ namespace FHIS::Events {
             Heard h{ what, actor->GetHandle() };
             if (what == What::kMacro) {
                 if (a_event->payload.empty()) return;
-                if (a_event->payload == n.shieldHit) return StrikeSound::Arm(actor, StrikeSound::Striker::kShield);
-                if (a_event->payload == n.fistHit) return StrikeSound::Arm(actor, StrikeSound::Striker::kBody);
                 h.payload = a_event->payload;
             }
             Push(std::move(h));

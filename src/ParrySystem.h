@@ -54,7 +54,4 @@ namespace FHIS::ParrySystem {
     // stagger of every physical hit the actor takes, for the player and NPCs alike: this is what
     // the damage immunity perk and the stagger resistance perk did for the player.
     [[nodiscard]] bool IsGuarded(const RE::Actor* a_actor);
-
-    // The actor whose hit a_actor parried, while that parry's timeline runs; an empty handle otherwise.
-    [[nodiscard]] RE::ActorHandle Parried(const RE::Actor* a_actor);
 }

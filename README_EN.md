@@ -73,7 +73,6 @@ Weapons with a weapon type keyword such as spear, rapier or halberd are left out
 | `[HitStop] bEnabled` | true | Turn the hit stop on |
 | `[HitStop] fFactor` | 0.05 | Game speed during the stop (smaller is harder) |
 | `[HitStop] fSeconds` | 0.12 | Length of the stop in real seconds |
-| `[Stagger] fTriggerAngle` | 90 | At point-blank range, where the game registers no hit, how far to either side of the front a stagger still lands |
 | `[Debug] bDebugLog` | false | Write what the plugin decides to `ForHonorInSkyrim.log` |
 
 ## Compatibility
