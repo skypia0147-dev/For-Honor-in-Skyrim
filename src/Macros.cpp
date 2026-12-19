@@ -4,6 +4,7 @@
 #include "Forms.h"
 #include "HitResponses.h"
 #include "HitStop.h"
+#include "Settings.h"
 
 #include <unordered_map>
 
@@ -20,11 +21,14 @@ namespace FHIS::Macros {
             kHitStopOff,
             kHitCombo,
         };
+        // The visuals the INI can turn off ([Effects], Settings).
+        enum class Visual : std::uint8_t { kNone, kGlow, kDust };
         struct Macro {
             std::string_view name;  // after "$"
             Kind             kind;
             RE::FormID       form = 0;
             float            seconds = 0.0F;
+            Visual           visual = Visual::kNone;
         };
         // The mod's Payload Interpreter config of 1.8, as a table.
         // The "_Trigger" names and $ShieldPush cast their stagger at once in 1.8, without a hit, at whatever
@@ -49,15 +53,15 @@ namespace FHIS::Macros {
             { "Parry_Stagger", Kind::kSwing, 0x808 }, { "Parry_Stagger_Trigger", Kind::kSwing, 0x808 },
             { "Layer_2", Kind::kLayer, 0, 0.36F },
             { "OnHit_T", Kind::kHitCombo },
-            { "FHFX", Kind::kCastSelf, 0x828 },
-            { "FHFX_Body", Kind::kCastSelf, 0x829 },
-            { "FHFX_Foot_R", Kind::kCastSelf, 0x829 },
-            { "FHFX_Foot_L", Kind::kCastSelf, 0x829 },
-            { "FHFX_LHand", Kind::kCastSelf, 0x829 },
-            { "FHFX_Shield", Kind::kTimedAbility, 0x82B, 0.8F },
-            { "FMelee_Dust", Kind::kCastAimed, 0x825 },
-            { "FMelee_GDust", Kind::kTimedAbility, 0x868, 3.0F },
-            { "FMelee_GDust2", Kind::kTimedAbility, 0x86A, 3.0F },
+            { "FHFX", Kind::kCastSelf, 0x828, 0.0F, Visual::kGlow },
+            { "FHFX_Body", Kind::kCastSelf, 0x829, 0.0F, Visual::kGlow },
+            { "FHFX_Foot_R", Kind::kCastSelf, 0x829, 0.0F, Visual::kGlow },
+            { "FHFX_Foot_L", Kind::kCastSelf, 0x829, 0.0F, Visual::kGlow },
+            { "FHFX_LHand", Kind::kCastSelf, 0x829, 0.0F, Visual::kGlow },
+            { "FHFX_Shield", Kind::kTimedAbility, 0x82B, 0.8F, Visual::kGlow },
+            { "FMelee_Dust", Kind::kCastAimed, 0x825, 0.0F, Visual::kDust },
+            { "FMelee_GDust", Kind::kTimedAbility, 0x868, 3.0F, Visual::kDust },
+            { "FMelee_GDust2", Kind::kTimedAbility, 0x86A, 3.0F, Visual::kDust },
             { "FH_Dodge", Kind::kGhost, 0, 0.5F },
             { "SlowTimeF_on", Kind::kHitStopOn },
             { "SlowTimeF_off", Kind::kHitStopOff },
@@ -193,6 +197,11 @@ namespace FHIS::Macros {
         if (known.addon) return RunAddon(a_actor, *known.addon);
         const auto* m = known.builtin;
         if (!m) return;
+        if ((m->visual == Visual::kGlow && !Settings::Get().powerAttackGlow) ||
+            (m->visual == Visual::kDust && !Settings::Get().dust)) {
+            logger::debug("[Macro] {:08X} ${} off in the INI", a_actor->GetFormID(), m->name);
+            return;
+        }
         logger::debug("[Macro] {:08X} ${}", a_actor->GetFormID(), m->name);
         switch (m->kind) {
         case Kind::kSwing:

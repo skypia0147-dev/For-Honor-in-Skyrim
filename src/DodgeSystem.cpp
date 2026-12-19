@@ -2,10 +2,10 @@
 
 #include "Forms.h"
 #include "HitStop.h"
+#include "Settings.h"
 
 namespace FHIS::DodgeSystem {
     namespace {
-        constexpr float kStaminaCost = 10.0F;
         constexpr float kActiveSeconds = 0.5F;
 
         float           g_active = 0.0F;  // the player's dodge, seconds left
@@ -22,7 +22,8 @@ namespace FHIS::DodgeSystem {
     void OnDodge(RE::Actor* a_actor)
     {
         if (!a_actor || !Forms::Available()) return;
-        a_actor->AsActorValueOwner()->DamageActorValue(RE::ActorValue::kStamina, kStaminaCost);
+        if (const float cost = Settings::Get().dodgeStaminaCost; cost > 0.0F)
+            a_actor->AsActorValueOwner()->DamageActorValue(RE::ActorValue::kStamina, cost);
         if (!a_actor->IsPlayerRef()) return;
         g_active = kActiveSeconds;
         g_watched.reset();

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 set(VCPKG_TARGET_TRIPLET "x64-windows-static" CACHE STRING "" FORCE)
-project(ForHonorInSkyrim VERSION 2.0.0)
+project(ForHonorInSkyrim VERSION 2.0.1)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -40,6 +40,7 @@ add_library(${PROJECT_NAME} MODULE
     src/HitStop.cpp
     src/StrikeSound.cpp
     src/Macros.cpp
+    src/Menu.cpp
     src/AddonMacros.cpp
     src/BladeAndBlunt.cpp
 )

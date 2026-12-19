@@ -7,6 +7,7 @@
 #include "HitResponses.h"
 #include "HitStop.h"
 #include "Macros.h"
+#include "Menu.h"
 #include "ParrySystem.h"
 #include "Settings.h"
 #include "StrikeSound.h"
@@ -44,12 +45,18 @@ namespace {
         FHIS::StrikeSound::Reset();
     }
 
+    void ApplySettings()
+    {
+        logger::info("settings applied to the records: written={}", FHIS::Forms::ApplySettings());
+    }
+
     void MessageHandler(SKSE::MessagingInterface::Message* a_message)
     {
         switch (a_message->type) {
         case SKSE::MessagingInterface::kDataLoaded:
             FHIS::Settings::Load();
             FHIS::Forms::Resolve();
+            ApplySettings();
             if (FHIS::Forms::Available()) {
                 FHIS::AddonMacros::Load();
                 FHIS::BladeAndBlunt::Resolve();
@@ -58,6 +65,7 @@ namespace {
                 FHIS::Events::InstallHitHook();
                 FHIS::StrikeSound::InstallHook();
                 FHIS::Events::RegisterSinks();
+                FHIS::Menu::Register();
             }
             break;
         case SKSE::MessagingInterface::kPreLoadGame:
@@ -67,6 +75,7 @@ namespace {
         case SKSE::MessagingInterface::kPostLoadGame:
         case SKSE::MessagingInterface::kNewGame:
             ResetAll();
+            ApplySettings();
             break;
         default:
             break;
@@ -75,7 +84,7 @@ namespace {
 }
 
 SKSEPluginInfo(
-    .Version = { 2, 0, 0, 0 },
+    .Version = { 2, 0, 1, 0 },
     .Name = "ForHonorInSkyrim",
     .Author = "Smooth",
     .RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)
@@ -84,7 +93,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
     InitializeLog();
     SKSE::Init(a_skse);
-    logger::info("ForHonorInSkyrim 2.0.0");
+    logger::info("ForHonorInSkyrim 2.0.1");
     SKSE::GetMessagingInterface()->RegisterListener(MessageHandler);
     return true;
 }

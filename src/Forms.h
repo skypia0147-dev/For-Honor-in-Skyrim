@@ -14,6 +14,10 @@ namespace FHIS::Forms {
         kSpell_StaggerHitPush    = 0x875,  // the plain stagger
         kSound_ParryBlock        = 0x880,  // the parry's sound (SNDR; ParryBlockExplosion 0x881 used to carry it)
         kPerk_StaggerResistance  = 0x819,  // the parrying player's, where the hit hook is not installed (ParrySystem)
+        kSound_PowerAttack       = 0x80C,  // FHPSound, played by the clips' SoundPlay.FHPSound (engine)
+        kGlobal_LeftRight        = 0x890,  // FH_LeftRightAttacks (short): the OAR Left/Right submods need 1
+        kGlobal_DodgeStamina     = 0x891,  // FH_DodgeStaminaCost (float): those submods need this much stamina
+        kGlobal_NpcMovesets      = 0x892,  // FH_NPCMovesets (short): every OAR submod needs the player or 1
     };
 
     // Per-actor graph variables, registered by ForHonor.xml (Animation Injector <VariableRegistry>)
@@ -39,6 +43,12 @@ namespace FHIS::Forms {
     // True once the ESP is found (checked at kDataLoaded). Every system stays off without it.
     [[nodiscard]] bool Available();
     void               Resolve();
+
+    // The INI's choices the records carry (Settings): the globals the OAR conditions read, and the
+    // power attack sound. kDataLoaded, at a change on the settings page, and again at every load and new
+    // game: a save holds the globals' values of the session that wrote it. Main thread.
+    // Returns how many records were written.
+    int ApplySettings();
 
     // A humanoid: the stagger clips the follow-ups are made for exist only for these.
     [[nodiscard]] bool IsHumanoid(RE::Actor* a_actor);
